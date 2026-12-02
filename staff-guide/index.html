@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olari Panduan Tim Venue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Oleo+Script:wght@700&family=Paytone+One&display=swap">
+<style>
+/* VOICE  everyday, bright and sporty: a short training game for venue staff, not a brochure
+   IDEA   the Olari bottle label + a match scoreboard: every tap scores points, the bottle in the header fills with tea
+   PICTURE the beauty shot as a tilted poster on a sun circle; a tappable bottle with hotspots; the isotonic scale
+   COLOUR Olari Yellow #FFD60A leads, Olari Navy #113C67 anchors, Cream #FEF8DE ground, Sun Gold #F2B01E accent, Leaf Green #7EA940
+   TYPE   Paytone One headlines, Oleo Script one-word accents, Anton punch lines, Montserrat body (brand guidelines slide 14)
+   LAYOUT phone first: sticky score bar, then missions stacked as full-width colour bands; two columns from 760px */
+:root{color-scheme:light;--y:#FFD60A;--n:#113C67;--hn:#243A67;--cr:#FEF8DE;--pa:#FFFDF6;--gold:#F2B01E;--leaf:#7EA940;--lime:#C9DA2B;--dot:#E5C439;--sun:#F5CB0C;--ink:#113C67}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:118px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cr);color:var(--ink);font:500 16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Paytone One','Arial Black',sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,5.2vw,46px)}
+h3{font-size:22px}
+.sc{font-family:'Oleo Script',cursive;font-weight:700;letter-spacing:0}
+.punch{font-family:Anton,Impact,sans-serif;letter-spacing:.01em;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;max-width:1180px;margin:0 auto}
+.band{position:relative;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.yel{background:var(--y)}.cre{background:var(--cr)}.pap{background:var(--pa)}.nav{background:var(--n);color:var(--pa)}
+.torn::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18'%3E%3Cpath d='M0 18V11l12-4 10 5 12-7 13 5 13-7 12 6 14-3 12 5 13-7 14 5 13-4 12 7 13-6 13 4 14-6 13 7 13-4 12 3 12-1v14z' fill='%23113C67'/%3E%3C/svg%3E") repeat-x;background-size:240px 18px}
+.dots{position:absolute;pointer-events:none;width:min(46vw,420px);aspect-ratio:1;color:var(--dot);background-image:radial-gradient(circle,currentColor 0 30%,transparent 33%);background-size:24px 24px}
+.dots.tr{top:0;right:0;-webkit-mask-image:radial-gradient(circle at 100% 0,#000,transparent 70%);mask-image:radial-gradient(circle at 100% 0,#000,transparent 70%)}
+.dots.bl{bottom:0;left:0;-webkit-mask-image:radial-gradient(circle at 0 100%,#000,transparent 70%);mask-image:radial-gradient(circle at 0 100%,#000,transparent 70%)}
+.nav .dots{color:#1E4C7F}.cre .dots,.pap .dots{color:#FCE36C}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--n);color:var(--pa);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px)}
+.bar img{width:96px}
+.score{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;white-space:nowrap}
+.score b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--y);letter-spacing:.02em}
+.score svg{width:24px;height:44px}
+.pop{position:absolute;right:max(5vw,16px);top:48px;background:var(--y);color:var(--n);font-weight:800;border-radius:99px;padding:2px 10px;font-size:14px;opacity:0;transform:translateY(0);pointer-events:none}
+.pop.on{animation:pop 1s ease-out}
+@keyframes pop{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.miss{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 10px;scrollbar-width:none}
+.miss::-webkit-scrollbar{display:none}
+.miss a{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#1C4A7C;color:var(--pa);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.miss a.done{background:var(--leaf);color:#0b1f05}
+.miss a.done::before{content:"";width:12px;height:7px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
+/* hero */
+.hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,9vw,96px);line-height:.98}
+.hero h1 .sc{display:block;font-size:1.08em;color:var(--n);margin-top:4px}
+.lead{font-size:clamp(17px,2vw,20px);font-weight:600;max-width:34em;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{padding:8px 14px;border-radius:99px;background:var(--n);color:var(--pa);font-weight:800;font-size:14px;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--n);color:var(--y);font-family:'Paytone One',sans-serif;font-size:20px;text-decoration:none}
+.cta:hover{background:var(--hn)}
+.poster{position:relative;justify-self:center;width:min(100%,430px)}
+.poster::before{content:"";position:absolute;left:-10%;right:-10%;top:6%;aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.poster img{position:relative;border-radius:22px;transform:rotate(3deg);box-shadow:0 18px 0 -6px rgba(17,60,103,.25)}
+.how{margin-top:14px;font-size:14px;font-weight:700;opacity:.85}
+/* section head */
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:24px;position:relative}
+.sh p{font-size:17px;max-width:40em;margin-top:8px;font-weight:600}
+.pts{flex:none;padding:6px 14px;border-radius:99px;border:2px solid currentColor;font-weight:800;font-size:14px;white-space:nowrap}
+.pts.full{background:var(--leaf);border-color:var(--leaf);color:#0b1f05}
+/* kalimat */
+.big{position:relative;font-family:'Paytone One',sans-serif;font-size:clamp(24px,3.6vw,38px);line-height:1.35;max-width:24em}
+.blank{position:relative;display:inline-block;max-width:100%;border:0;border-radius:10px;padding:0 10px;margin:2px 0;min-height:44px;background:var(--y);color:var(--n);font-family:'Paytone One',sans-serif;font-size:inherit;line-height:1.3;box-shadow:inset 0 -4px 0 var(--dot);vertical-align:baseline}
+.blank.shut{color:transparent;background:repeating-linear-gradient(-45deg,var(--y) 0 10px,var(--sun) 10px 20px)}
+.blank.shut::after{content:"tap";position:absolute;inset:0;display:grid;place-items:center;color:var(--n);font-family:Montserrat,sans-serif;font-weight:800;font-size:15px}
+.note{margin-top:20px;font-size:15px;font-weight:600}
+/* bottle */
+.two{display:grid;gap:clamp(24px,4vw,48px);align-items:start}
+.btl{position:relative;justify-self:center;width:min(100%,360px);background:#fff;border-radius:26px;padding:10px;box-shadow:0 0 0 3px var(--n)}
+.btl img{width:100%;mix-blend-mode:multiply}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--n);background:var(--y);display:grid;place-items:center;padding:0}
+.hs::before,.hs::after{content:"";position:absolute;width:16px;height:3px;border-radius:2px;background:var(--n)}
+.hs::after{transform:rotate(90deg)}
+.hs:not(.seen){animation:pulse 1.8s ease-in-out infinite}
+.hs.seen{background:var(--leaf)}
+.hs.cur{background:var(--n)}.hs.cur::before,.hs.cur::after{background:var(--y)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.9)}50%{box-shadow:0 0 0 10px rgba(255,214,10,0)}}
+.panel{background:var(--y);border-radius:24px;padding:clamp(20px,3vw,32px);position:sticky;top:130px}
+.panel h3{font-size:clamp(26px,3.4vw,36px)}
+.panel .body{margin-top:12px;font-size:17px;font-weight:600}
+.say{margin-top:16px;background:var(--n);color:var(--pa);border-radius:16px;padding:14px 16px;font-weight:600}
+.say b{display:block;color:var(--y);font-size:13px;font-weight:800;margin-bottom:4px}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.found span{padding:5px 11px;border-radius:99px;font-size:13px;font-weight:800;background:rgba(17,60,103,.12)}
+.found span.ok{background:var(--n);color:var(--y)}
+/* isotonic */
+.scale{position:relative;margin:26px 0 8px;padding-top:40px}
+.zones{display:grid;grid-template-columns:25fr 45fr 30fr;height:62px;border-radius:16px;overflow:hidden;font-weight:800;font-size:13px;text-align:center}
+.zones div{display:grid;place-items:center;padding:0 6px;line-height:1.2}
+.z1{background:#3D6E9F}.z2{background:var(--y);color:var(--n)}.z3{background:var(--gold);color:var(--n)}
+.zones small{display:block;font-weight:600;font-size:12px}
+.ticks{position:relative;height:22px;font-size:13px;font-weight:700;margin-top:6px}
+.ticks span{position:absolute;top:0;transform:translateX(-50%);opacity:.85}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.pin{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:left .6s cubic-bezier(.2,.9,.3,1.2)}
+.pin span{background:var(--pa);color:var(--n);font-weight:800;font-size:14px;border-radius:10px;padding:4px 10px;white-space:nowrap}
+.pin i{width:3px;height:70px;background:var(--pa)}
+.pin.ol{top:34px}
+.pin.ol i{width:6px;height:74px;border-radius:3px;background:var(--leaf);box-shadow:0 0 0 2px var(--n)}
+.pin[hidden]{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:14px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:rgba(255,253,246,.25)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:rgba(255,253,246,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--y);border:4px solid var(--pa)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--y);border:4px solid var(--pa)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.btn{min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--y);color:var(--n);font-weight:800;font-size:16px}
+.btn.alt{background:transparent;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.msg{font-weight:700;font-size:17px;min-height:1.5em}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}
+.crit div{background:#1C4A7C;border-radius:18px;padding:16px}
+.crit small{display:block;font-size:13px;font-weight:800;opacity:.85}
+.crit strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;color:var(--y);line-height:1.1;margin-top:6px;white-space:nowrap}
+.crit em{font-style:normal;font-size:13px;font-weight:600;opacity:.85}
+.minerals{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.minerals span{padding:8px 16px;border-radius:99px;background:var(--y);color:var(--n);font-weight:800}
+/* moments */
+.court{border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px var(--n);aspect-ratio:4/5;max-height:560px}
+.court img{width:100%;height:100%;object-fit:cover}
+.moms{display:flex;flex-wrap:wrap;gap:8px}
+.mom{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--n);background:transparent;font-weight:800;font-size:15px}
+.mom.on{background:var(--n);color:var(--y)}
+.mom.seen:not(.on){background:rgba(17,60,103,.12)}
+.bubble{margin-top:16px;background:var(--pa);border-radius:22px 22px 22px 6px;padding:18px 20px;font-size:19px;font-weight:700;min-height:96px}
+.pitch{margin-top:26px;background:var(--n);color:var(--pa);border-radius:22px;padding:22px}
+.pitch h3{color:var(--y)}
+.pitch p{margin-top:10px;font-size:17px;font-weight:600}
+.tips{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none}
+.tips li{display:flex;gap:10px;font-weight:700}
+.tips li::before{content:"";flex:none;width:22px;height:12px;margin-top:5px;background:url(img/leaf.png) center/contain no-repeat}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;min-height:190px;border:0;padding:0;background:transparent;perspective:900px;text-align:left}
+.card .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:20px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.card .f{background:var(--y);box-shadow:inset 0 0 0 3px var(--n)}
+.card .q{font-family:'Paytone One',sans-serif;font-size:24px;line-height:1.1}
+.card .f small{font-weight:800;font-size:13px}
+.card .b{background:var(--n);color:var(--pa);transform:rotateY(180deg);font-weight:600;font-size:16px;justify-content:center}
+.card .b b{color:var(--y)}
+.card.seen .f small::after{content:" · sudah dibuka"}
+.idk{margin-top:16px;padding:18px 20px;border-radius:20px;background:var(--pa);box-shadow:inset 0 0 0 2px var(--n);font-weight:600}
+/* checklist */
+.check{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--cr);font-weight:600;font-size:16px;cursor:pointer;min-height:56px}
+.check input{flex:none;appearance:none;-webkit-appearance:none;width:28px;height:28px;border-radius:9px;border:3px solid var(--n);background:var(--pa);margin:0;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--leaf);border-color:var(--leaf)}
+.check input:checked::after{content:"";width:12px;height:7px;border:solid #0b1f05;border-width:0 0 3px 3px;transform:rotate(-45deg) translateY(-1px)}
+.check b{display:block;font-weight:800}
+.restock{background:var(--n);color:var(--pa);border-radius:24px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.restock img{width:130px;border-radius:12px;background:#fff;padding:6px}
+.restock h3{color:var(--y)}
+.restock a{color:var(--pa);text-decoration-color:var(--y);text-underline-offset:4px;font-weight:800}
+/* quiz */
+.quiz{display:grid;gap:14px;max-width:860px}
+fieldset{border:0;margin:0;padding:18px;border-radius:20px;background:var(--pa)}
+legend{float:left;width:100%;font-family:'Paytone One',sans-serif;font-size:20px;line-height:1.2;margin-bottom:12px}
+.opts{clear:both;display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--cr);font-weight:700;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--n);flex:none}
+.opt.right{background:#DCEBC6}.opt.wrong{background:#FCE2B5}
+.badge{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;margin-top:10px}
+.badge[hidden]{display:none}
+.field{display:grid;gap:6px;font-weight:800;font-size:14px}
+.field input{font:600 16px Montserrat,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--n);background:var(--pa);color:var(--n)}
+.cert{position:relative;overflow:hidden;background:var(--n);color:var(--pa);border-radius:26px;padding:26px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between}
+.cert .ring{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:#174677}
+.cert img{position:relative;width:64px}
+.cert .t{position:relative;font-family:'Oleo Script',cursive;font-weight:700;font-size:48px;color:var(--y);line-height:1}
+.cert .nm{position:relative;font-family:'Paytone One',sans-serif;font-size:26px;line-height:1.15}
+.cert .meta{position:relative;font-size:14px;font-weight:700;opacity:.9}
+/* footer */
+.facts{width:100%;border-collapse:collapse;font-size:15px}
+.facts th,.facts td{text-align:left;padding:10px 0;border-bottom:1px solid rgba(255,253,246,.25);vertical-align:top}
+.facts th{width:38%;font-weight:800;padding-right:12px}
+.facts td{font-weight:600}
+.foot a{color:var(--pa);text-underline-offset:4px;text-decoration-color:var(--y)}
+.reset{margin-top:24px}
+@media(min-width:760px){
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.two{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.two.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.foot .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:520px){.zones small{display:none}}
+@media(max-width:759px){.panel{position:relative;top:0}.court{max-height:340px;aspect-ratio:16/10}.restock{grid-template-columns:1fr}.restock img{width:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="bar">
+<img src="img/logo.png" alt="Olari">
+<div class="score" aria-live="polite">
+<svg viewBox="0 0 24 44" aria-hidden="true"><defs><clipPath id="bc"><path d="M9 1h6v5l3 4v4l-1 2 2 3v22a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V19l2-3-1-2v-4l3-4z"/></clipPath></defs><g clip-path="url(#bc)"><rect width="24" height="44" fill="#1C4A7C"/><rect id="fill" x="0" y="44" width="24" height="44" fill="#FFD60A"/></g><path d="M9 1h6v5l3 4v4l-1 2 2 3v22a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V19l2-3-1-2v-4l3-4z" fill="none" stroke="#FFFDF6" stroke-width="1.4"/></svg>
+<span><b id="pts">0</b> / <span id="max">120</span> poin</span>
+</div>
+<span class="pop" id="pop">+5</span>
+</div>
+<nav class="miss" id="miss" aria-label="Misi"></nav>
+</header>
+
+<main>
+<section class="band yel" id="mulai">
+<div class="dots bl"></div>
+<div class="wrap hero">
+<div>
+<h1>Teh kini <span class="sc">Isotonik.</span></h1>
+<p class="lead">Panduan 3 menit buat tim gym, padel dan lapangan yang jualan Olari. Tap, main, kumpulkan poin, lalu ambil badge <b>Olari Pro</b> kamu di akhir.</p>
+<div class="chips"><span class="chip">450 ml</span><span class="chip">Isotonik</span><span class="chip">4 mineral</span><span class="chip">Saran jual Rp15.000</span></div>
+<a class="cta" href="#kalimat">Mulai misi</a>
+<p class="how">Poin kamu tersimpan di HP ini, jadi bisa lanjut kapan saja.</p>
+</div>
+<div class="poster"><img src="img/hero.jpg" alt="Botol Olari Lemon Green Tea dengan lemon dan daun teh" width="720" height="900"></div>
+</div>
+</section>
+
+<section class="band cre" id="kalimat">
+<div class="dots tr"></div>
+<div class="wrap">
+<div class="sh"><div><h2>Kalimat sakti</h2><p>Kalau cuma bisa ingat satu hal, ingat kalimat ini. Tap kotak kuning untuk membukanya.</p></div><span class="pts" data-sec="k"></span></div>
+<p class="big">Olari adalah minuman <button class="blank shut" data-id="k-1" data-p="5">isotonik</button> pertama yang dibuat dari <button class="blank shut" data-id="k-2" data-p="5">teh</button>: teh hijau seduh dan <button class="blank shut" data-id="k-3" data-p="5">lemon asli</button>, <button class="blank shut" data-id="k-4" data-p="5">tanpa pengawet, pewarna &amp; pemanis buatan</button>.</p>
+<p class="note">Belum ada minuman isotonik lain yang dibuat dari teh. Itu yang bikin Olari beda.</p>
+</div>
+</section>
+
+<section class="band pap" id="botol">
+<div class="wrap">
+<div class="sh"><div><h2>Bongkar botolnya</h2><p>Tap enam titik kuning di botol. Tiap titik satu hal yang perlu kamu tahu.</p></div><span class="pts" data-sec="b"></span></div>
+<div class="two">
+<div class="btl" id="btl"><img src="img/bottle.jpg" alt="Botol Olari Lemon Green Tea 450 ml" width="558" height="1000"></div>
+<div class="panel" aria-live="polite">
+<h3 id="hT">Tap titik di botol</h3>
+<p class="body" id="hB">Mulai dari mana saja. Setiap titik yang kamu buka dapat 5 poin.</p>
+<p class="say" id="hS" hidden><b>Bilang ke pelanggan</b><span></span></p>
+<div class="found" id="found"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band nav torn" id="isotonik">
+<div class="dots tr"></div>
+<div class="wrap">
+<div class="sh"><div><h2>Isotonik itu apa?</h2><p>Keringat bikin tubuh kehilangan cairan dan mineral. Minuman isotonik konsentrasinya setara cairan tubuh, jadi cairan dan mineral itu cepat tergantikan dan rasanya ringan di perut.</p></div><span class="pts" data-sec="i"></span></div>
+<h3>Tebak: di mana posisi Olari?</h3>
+<p style="margin-top:6px;font-weight:600">Geser ke angka tebakanmu (osmolalitas, mOsm/kg), lalu kunci.</p>
+<div class="scale" id="scale">
+<div class="pin" id="pinG"><span id="gv">300</span><i></i></div>
+<div class="pin ol" id="pinO" hidden aria-hidden="true"><i></i></div>
+<div class="zones"><div class="z1"><span>Hipotonik<small>lebih encer</small></span></div><div class="z2"><span>Isotonik<small>setara cairan tubuh</small></span></div><div class="z3"><span>Hipertonik<small>lebih pekat</small></span></div></div>
+<div class="ticks"><span style="left:0">200</span><span style="left:25%">250</span><span style="left:70%">340</span><span style="left:100%">400</span></div>
+<input type="range" id="guess" min="200" max="400" step="2" value="300" aria-label="Tebakan osmolalitas Olari">
+</div>
+<div class="row"><button class="btn" id="lock">Kunci tebakan</button><p class="msg" id="gmsg"></p></div>
+<div class="crit">
+<div><small>Osmolalitas</small><strong>336</strong><em>Syarat BPOM 250–340 mOsm/kg</em></div>
+<div><small>Karbohidrat</small><strong>6,4%</strong><em>Syarat BPOM 2–8%</em></div>
+<div><small>Natrium</small><strong>600 mg/L</strong><em>Syarat BPOM 200–690 mg/L</em></div>
+<div><small>Kalium</small><strong>Masuk</strong><em>Syarat BPOM 125–200 mg/L</em></div>
+</div>
+<div class="minerals"><b style="margin-right:4px">4 mineral:</b><span>Natrium</span><span>Kalium</span><span>Kalsium</span><span>Magnesium</span></div>
+<p class="note" style="max-width:46em"><b style="color:var(--y)">Kenapa ada gula?</b> Gula (sekitar 6%, 16 g per 250 ml) adalah bagian dari formula isotonik. Bersama 4 mineral, gula membuat Olari setara cairan tubuh. Tanpa gula, Olari tidak akan isotonik.</p>
+</div>
+</section>
+
+<section class="band yel" id="nawarin">
+<div class="dots bl"></div>
+<div class="wrap two rev">
+<div style="position:relative">
+<div class="sh"><div><h2>Kapan nawarin?</h2><p>Waktu terbaik: pas orang baru selesai keringetan. Pilih momen, lihat kalimatnya.</p></div><span class="pts" data-sec="m"></span></div>
+<div class="moms" id="moms"></div>
+<p class="bubble" id="bub" aria-live="polite">Pilih salah satu momen di atas.</p>
+<div class="pitch">
+<h3>Pitch 20 detik</h3>
+<p id="pitchTx">"Halo kak, sudah coba Olari? Ini minuman isotonik dari teh hijau seduh dan lemon asli. Seger, nggak terlalu manis, dan ada 4 mineral buat ganti keringat. Tanpa pengawet, tanpa pewarna, tanpa pemanis buatan. Paling enak diminum dingin."</p>
+<div class="row"><button class="btn" id="copy">Salin pitch</button><span class="msg" id="cmsg"></span></div>
+</div>
+<ul class="tips">
+<li>Sapa duluan, lalu kasih botol yang dingin langsung ke tangan.</li>
+<li>Pakai kata-kata pelanggan: "seger", "nggak terlalu manis", "lemon sama tehnya pas".</li>
+<li>Untuk yang olahraga: sekitar 1 botol per jam olahraga, saat dan setelah latihan.</li>
+</ul>
+</div>
+<div class="court"><img src="img/court.jpg" alt="Pemain tenis minum Olari di net" width="645" height="800" loading="lazy"></div>
+</div>
+</section>
+
+<section class="band cre" id="tanya">
+<div class="wrap">
+<div class="sh"><div><h2>Pelanggan nanya, kamu jawab</h2><p>Tap kartu untuk lihat jawabannya. Ini pertanyaan yang paling sering muncul.</p></div><span class="pts" data-sec="q"></span></div>
+<div class="cards" id="cards"></div>
+<p class="idk"><b>Nggak tahu jawabannya?</b> Bilang "Nanti saya tanyakan ke tim ya, kak." Catat pertanyaannya, lalu WhatsApp tim Olari. Jangan menebak.</p>
+</div>
+</section>
+
+<section class="band pap" id="stok">
+<div class="wrap two">
+<div>
+<div class="sh"><div><h2>Kulkas &amp; stok</h2><p>Olari laku kalau dingin dan kelihatan. Centang yang sudah kamu lakukan.</p></div><span class="pts" data-sec="s"></span></div>
+<ul class="check" id="check"></ul>
+</div>
+<div class="restock">
+<img src="img/wa-qr.png" alt="QR WhatsApp Olari" width="360" height="360" loading="lazy">
+<div>
+<h3>Stok mulai menipis?</h3>
+<p style="margin-top:8px;font-weight:600">Scan atau WhatsApp tim Olari untuk restock sebelum kulkas kosong. Poster A5 dan standing banner juga bisa diminta.</p>
+<p style="margin-top:10px"><a href="https://wa.me/6281119877788">WhatsApp +62 811-1987-7788</a></p>
+<p style="margin-top:4px"><a href="https://www.instagram.com/olari.everyday/">Instagram @olari.everyday</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band yel" id="ujian">
+<div class="dots tr"></div>
+<div class="wrap">
+<div class="sh"><div><h2>Ujian <span class="sc">Olari Pro</span></h2><p>Lima soal. Benar 4 atau lebih, badge kamu terbuka.</p></div><span class="pts" data-sec="u"></span></div>
+<form class="quiz" id="quiz"></form>
+<div class="row"><button class="btn" id="qCheck" style="background:var(--n);color:var(--y)">Cek jawaban</button><span class="msg" id="qMsg" aria-live="polite"></span></div>
+<div class="badge" id="badge" hidden>
+<div style="display:grid;gap:12px">
+<h3 style="font-size:28px">Badge kamu sudah terbuka</h3>
+<label class="field" for="bName">Nama kamu<input id="bName" maxlength="40" autocomplete="name" placeholder="Contoh: Dimas"></label>
+<label class="field" for="bVenue">Venue<input id="bVenue" maxlength="50" placeholder="Contoh: Padel Club Kemang"></label>
+<p style="font-weight:600;font-size:15px">Screenshot badge ini dan tunjukkan ke manajer kamu.</p>
+</div>
+<div class="cert" id="cert">
+<div class="ring"></div>
+<img src="img/leaf.png" alt="" width="220" height="120">
+<div><p class="t">Olari Pro</p><p class="nm" id="cName">Nama kamu</p></div>
+<p class="meta" id="cMeta"></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band nav torn foot" id="info">
+<div class="wrap two">
+<div>
+<h2 style="font-size:clamp(28px,4vw,38px)">Info produk</h2>
+<table class="facts" style="margin-top:16px">
+<tr><th>Produk</th><td>Olari Lemon Green Tea, minuman isotonik</td></tr>
+<tr><th>Kemasan</th><td>Botol PET 450 ml, 24 botol per karton</td></tr>
+<tr><th>Gizi per 250 ml</th><td>70 kkal, gula 16 g, natrium 150 mg</td></tr>
+<tr><th>Umur simpan</th><td>12 bulan dari produksi. Simpan di tempat sejuk dan kering, jauh dari sinar matahari. Habiskan setelah dibuka.</td></tr>
+<tr><th>Saran harga jual</th><td>Rp15.000 per botol</td></tr>
+<tr><th>Izin</th><td>BPOM RI MD 222882004800730 · Halal ID00410000219411121</td></tr>
+<tr><th>Produsen</th><td>PT Dima Beverages International, Subang, Jawa Barat</td></tr>
+<tr><th>Distributor</th><td>PT Sukses Kaya Unggul, Jakarta</td></tr>
+</table>
+<p style="margin-top:12px;font-size:14px;opacity:.85">Komposisi lengkap ada di label botol.</p>
+</div>
+<div>
+<img src="img/logo.png" alt="Olari" width="520" height="177" style="width:200px">
+<p class="punch" style="font-size:clamp(40px,6vw,64px);color:var(--y);margin-top:18px;line-height:1">PALING ENAK DINGIN.</p>
+<p style="margin-top:16px;font-weight:600">WhatsApp: <a href="https://wa.me/6281119877788">+62 811-1987-7788</a><br>Instagram: <a href="https://www.instagram.com/olari.everyday/">@olari.everyday</a><br>Email: olari.everyday@gmail.com</p>
+<button class="btn alt reset" id="reset">Ulang dari awal</button>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const SEC=[['k','Kalimat sakti','kalimat'],['b','Bongkar botol','botol'],['i','Isotonik','isotonik'],['m','Kapan nawarin','nawarin'],['q','Tanya jawab','tanya'],['s','Kulkas & stok','stok'],['u','Ujian','ujian']];
+const HS=[
+{id:'b-1',x:50,y:8,t:'Yang nggak ada di dalamnya',b:'Tanpa pengawet, tanpa pewarna, tanpa pemanis buatan. Manisnya dari gula biasa.',s:'Nggak pakai pengawet, pewarna, atau pemanis buatan, kak.'},
+{id:'b-2',x:50,y:21,t:'Teh hijau seduh',b:'Warna emas di dalam botol itu teh hijau seduh. Olari adalah teh pertama yang isotonik.',s:'Ini teh hijau beneran, kak, tapi isotonik.'},
+{id:'b-3',x:50,y:41,t:'Isotonik',b:'Konsentrasinya setara cairan tubuh, jadi cairan dan mineral yang hilang lewat keringat cepat tergantikan. Ringan di perut. Memenuhi 4 kriteria isotonik BPOM.',s:'Ini minuman isotonik, kak, pas buat ganti keringat.'},
+{id:'b-4',x:47,y:58,t:'Lemon asli',b:'Pakai lemon asli, makanya rasanya seger dan nggak terlalu manis.',s:'Ada lemon aslinya, seger banget kalau dingin.'},
+{id:'b-5',x:67,y:77,t:'Satu varian, 450 ml',b:'Lemon Green Tea, botol 450 ml, 24 botol per karton. Saran harga jual Rp15.000 per botol.',s:'Satu botol 450 ml, cukup buat satu sesi main.'},
+{id:'b-6',x:33,y:89,t:'4 mineral',b:'Natrium, kalium, kalsium dan magnesium: mineral yang ikut keluar lewat keringat. Terdaftar BPOM dan bersertifikat Halal.',s:'Ada 4 mineral buat ganti yang keluar lewat keringat.'}];
+const MOM=[
+['m-1','Habis main padel atau tenis','"Abis main, kak? Coba Olari yang dingin. Isotonik dari teh hijau dan lemon asli, seger banget."'],
+['m-2','Selesai kelas gym atau HYROX','"Ganti keringatnya pakai Olari, kak. Ada 4 mineral dan ringan di perut."'],
+['m-3','Istirahat antar set atau babak','"Diminum sedikit-sedikit pas istirahat, kak. Kira-kira satu botol per jam olahraga."'],
+['m-4','Nunggu giliran main','"Sambil nunggu, cobain Olari yang dingin, kak. Nggak terlalu manis kok."'],
+['m-5','Siang panas, bukan olahraga','"Olari bukan cuma buat olahraga, kak. Enak juga pas panas-panasan atau nongkrong."']];
+const QA=[
+['Ini teh biasa?','Bukan. Olari teh hijau dan lemon yang <b>isotonik</b>: ada 4 mineral dan konsentrasinya setara cairan tubuh.'],
+['Gulanya banyak nggak?','Sekitar 6% (16 g per 250 ml), mirip minuman isotonik pada umumnya. Gulanya dibutuhkan supaya Olari isotonik. Rasanya <b>nggak terlalu manis</b>.'],
+['Bedanya sama air putih?','Air putih mengganti cairan. Olari juga mengganti <b>mineral</b> yang keluar lewat keringat: natrium, kalium, kalsium, magnesium.'],
+['Pakai pengawet?','Tidak. <b>Tanpa pengawet, tanpa pewarna, tanpa pemanis buatan.</b>'],
+['Halal? Ada BPOM?','Ada. BPOM RI MD 222882004800730 dan Halal ID00410000219411121.'],
+['Buatan mana?','<b>100% buatan Indonesia</b>, diproduksi di Subang, Jawa Barat.'],
+['Kapan minumnya?','Saat dan setelah olahraga, sekitar <b>1 botol per jam olahraga</b>, dingin. Di luar olahraga juga enak kapan saja.'],
+['Saya diabetes, boleh minum?','<b>Jangan kasih saran kesehatan.</b> Sebutkan gulanya 16 g per 250 ml dan sarankan tanya ke dokter.']];
+const CK=[
+['s-1','Simpan di kulkas','Olari dijual dingin. Botol yang belum dingin jangan dijual dulu.'],
+['s-2','Stok lama di depan','Botol baru masuk ke belakang, yang lebih lama diambil duluan.'],
+['s-3','Label menghadap depan','Taruh di rak setinggi mata supaya langsung kelihatan.'],
+['s-4','Cadangan di tempat sejuk','Kering dan jauh dari sinar matahari langsung.'],
+['s-5','Cek tanggal kedaluwarsa','Umur simpan 12 bulan dari produksi.'],
+['s-6','Pasang poster atau banner','Dekat kulkas atau kasir. Minta ke tim Olari kalau belum ada.'],
+['s-7','Restock sebelum habis','WhatsApp tim Olari begitu stok mulai menipis.']];
+const QZ=[
+['Olari dibuat dari apa?',['Teh hijau seduh dan lemon asli','Sirup lemon dan pewarna','Teh hitam dan jeruk nipis'],0],
+['Isotonik artinya…',['Minuman bersoda','Konsentrasinya setara cairan tubuh','Bebas gula'],1],
+['Berapa jenis mineral di Olari?',['2','4','6'],1],
+['Cara terbaik menyajikan Olari?',['Dingin, langsung dari botol','Suhu ruang','Dituang ke gelas dari pagi'],0],
+['Apa yang TIDAK ada di Olari?',['Teh hijau seduh dan lemon asli','Pengawet, pewarna, dan pemanis buatan','4 mineral'],1]];
+const PTS={k:20,b:30,i:10,m:10,q:16,s:14,u:20};
+const MAX=Object.values(PTS).reduce((a,b)=>a+b,0);
+const KEY='olari-venue-staff-v1';
+let st={got:{},name:'',venue:'',passed:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.got)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const secPts=k=>Object.entries(st.got).filter(([id])=>id.startsWith(k+'-')).reduce((a,[,p])=>a+p,0);
+const total=()=>Object.keys(PTS).reduce((a,k)=>a+secPts(k),0);
+$('max').textContent=MAX;
+$('miss').innerHTML=SEC.map(([k,n,a])=>`<a href="#${a}" data-k="${k}">${n}</a>`).join('');
+function paint(){
+const t=total();$('pts').textContent=t;
+$('fill').setAttribute('y',44-44*t/MAX);
+document.querySelectorAll('.pts').forEach(e=>{const k=e.dataset.sec,v=secPts(k);e.textContent=v+' / '+PTS[k]+' poin';e.classList.toggle('full',v>=PTS[k])});
+document.querySelectorAll('#miss a').forEach(a=>a.classList.toggle('done',secPts(a.dataset.k)>=PTS[a.dataset.k]));
+if(!$('badge').hidden)paintCert();
+}
+function earn(id,p){
+if(st.got[id]!==undefined)return;
+st.got[id]=p;save();paint();
+const pop=$('pop');pop.textContent='+'+p;pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');
+}
+/* kalimat */
+document.querySelectorAll('.blank').forEach(b=>{
+if(st.got[b.dataset.id]!==undefined)b.classList.remove('shut');
+b.addEventListener('click',()=>{b.classList.remove('shut');earn(b.dataset.id,+b.dataset.p)});
+});
+/* bottle */
+const btl=$('btl');
+btl.insertAdjacentHTML('beforeend',HS.map((h,i)=>`<button class="hs" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${h.t}"></button>`).join(''));
+function paintFound(){
+$('found').innerHTML=HS.map(h=>`<span class="${st.got[h.id]!==undefined?'ok':''}">${h.t}</span>`).join('');
+btl.querySelectorAll('.hs').forEach(b=>b.classList.toggle('seen',st.got[HS[b.dataset.i].id]!==undefined));
+}
+btl.addEventListener('click',e=>{
+const b=e.target.closest('.hs');if(!b)return;
+const h=HS[b.dataset.i];
+btl.querySelectorAll('.hs').forEach(x=>x.classList.toggle('cur',x===b));
+$('hT').textContent=h.t;$('hB').textContent=h.b;
+const s=$('hS');s.hidden=false;s.querySelector('span').textContent='"'+h.s+'"';
+earn(h.id,5);paintFound();
+});
+paintFound();
+/* isotonic guess */
+const g=$('guess'),pinG=$('pinG'),pinO=$('pinO');
+const pos=v=>((v-200)/200*100)+'%';
+function moveG(){$('gv').textContent='Tebakan '+g.value;pinG.style.left=pos(+g.value)}
+g.addEventListener('input',moveG);moveG();
+pinO.style.left=pos(336);
+function reveal(v){
+pinO.hidden=false;
+const inside=v>=250&&v<=340;
+$('gmsg').textContent=(v===336?'':inside?'Mantap, kamu masuk zona isotonik! ':'Hampir! ')+'Olari ada di 336 (garis hijau), di dalam zona isotonik 250–340.';
+return inside;
+}
+$('lock').addEventListener('click',()=>{const v=+g.value,p=reveal(v)?10:5;if((st.got['i-1']||0)<p){delete st.got['i-1'];earn('i-1',p)}});
+if(st.got['i-1']!==undefined)reveal(336);
+/* moments */
+$('moms').innerHTML=MOM.map(([id,l])=>`<button class="mom" data-id="${id}">${l}</button>`).join('');
+const paintMom=()=>document.querySelectorAll('.mom').forEach(b=>b.classList.toggle('seen',st.got[b.dataset.id]!==undefined));
+$('moms').addEventListener('click',e=>{
+const b=e.target.closest('.mom');if(!b)return;
+const m=MOM.find(x=>x[0]===b.dataset.id);
+document.querySelectorAll('.mom').forEach(x=>x.classList.toggle('on',x===b));
+$('bub').textContent=m[2];earn(m[0],2);paintMom();
+});
+paintMom();
+$('copy').addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText($('pitchTx').textContent.replace(/^"|"$/g,''));$('cmsg').textContent='Tersalin.'}
+catch(e){const r=document.createRange();r.selectNodeContents($('pitchTx'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cmsg').textContent='Teks sudah dipilih, tinggal salin.'}
+});
+/* flip cards */
+$('cards').innerHTML=QA.map(([q,a],i)=>`<button class="card${st.got['q-'+i]!==undefined?' seen':''}" data-i="${i}" aria-label="${q}"><span class="in"><span class="f"><span class="q">${q}</span><small>Tap untuk jawaban</small></span><span class="b"><span>${a}</span></span></span></button>`).join('');
+$('cards').addEventListener('click',e=>{
+const c=e.target.closest('.card');if(!c)return;
+c.classList.toggle('flip');c.classList.add('seen');earn('q-'+c.dataset.i,2);
+});
+/* checklist */
+$('check').innerHTML=CK.map(([id,t,d])=>`<li><label for="${id}"><input type="checkbox" id="${id}"${st.got[id]!==undefined?' checked':''}><span><b>${t}</b>${d}</span></label></li>`).join('');
+$('check').addEventListener('change',e=>{if(e.target.checked)earn(e.target.id,2)});
+/* quiz */
+$('quiz').innerHTML=QZ.map(([q,o],i)=>`<fieldset><legend>${q}</legend><div class="opts">${o.map((t,j)=>`<label class="opt" for="q${i}-${j}"><input type="radio" name="q${i}" id="q${i}-${j}" value="${j}">${t}</label>`).join('')}</div></fieldset>`).join('');
+$('quiz').addEventListener('submit',e=>e.preventDefault());
+$('quiz').addEventListener('change',e=>{const fs=e.target.closest('fieldset');fs.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'))});
+$('qCheck').addEventListener('click',()=>{
+let right=0,blank=0;
+QZ.forEach(([,,c],i)=>{
+const sel=document.querySelector(`input[name=q${i}]:checked`);
+document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.parentElement.classList.remove('right','wrong'));
+if(!sel){blank++;return}
+const ok=+sel.value===c;sel.parentElement.classList.add(ok?'right':'wrong');
+if(ok){right++;earn('u-'+i,4)}
+});
+if(blank){$('qMsg').textContent='Masih ada '+blank+' soal yang belum dijawab.';return}
+$('qMsg').textContent=right+' dari 5 benar.'+(right>=4?' Lulus!':' Coba lagi, kamu pasti bisa.');
+if(right>=4){st.passed=true;save();showBadge()}
+});
+function showBadge(){
+$('badge').hidden=false;
+$('bName').value=st.name;$('bVenue').value=st.venue;paintCert();
+}
+function paintCert(){
+$('cName').textContent=st.name||'Nama kamu';
+const d=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+$('cMeta').textContent=[st.venue,total()+' poin',d].filter(Boolean).join(' · ');
+}
+$('bName').addEventListener('input',e=>{st.name=e.target.value;save();paintCert()});
+$('bVenue').addEventListener('input',e=>{st.venue=e.target.value;save();paintCert()});
+if(st.passed)showBadge();
+$('reset').addEventListener('click',()=>{st={got:{},name:'',venue:'',passed:false};save();location.reload()});
+paint();
+}
+</script>
+</body>
+</html>
